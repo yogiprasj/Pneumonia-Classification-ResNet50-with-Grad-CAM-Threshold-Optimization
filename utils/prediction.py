@@ -11,7 +11,6 @@ def load_optimal_threshold(file_path='threshold.txt'):
     return 0.3223 # Fallback value seandainya file tidak sengaja terhapus
 
 def predict_pneumonia(processed_img, model, threshold):
-    """Melakukan kalkulasi probabilitas dan pemetaan label klinis."""
     pred_probability = model.predict(processed_img, verbose=0)[0][0]
     is_positive = pred_probability >= threshold
     

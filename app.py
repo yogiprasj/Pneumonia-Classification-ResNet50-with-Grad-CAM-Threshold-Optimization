@@ -14,7 +14,6 @@ from utils.prediction import load_optimal_threshold, predict_pneumonia, generate
 # CONFIG PAGE
 st.set_page_config(
     page_title="Early Detection of Pneumonia Dashboard",
-    page_icon="🔍",
     layout="wide"
 )
 
@@ -586,7 +585,7 @@ with st.sidebar:
 # ── DASHBOARD HEADER ──────────────────────────────────────────────────────────
 st.markdown("""
 <div class="dash-header">
-    <div class="dash-header-icon">🔍</div>
+    <div class="dash-header-icon"></div>
     <div>
         <p class="dash-header-title">Early Detection of Pneumonia Dashboard</p>
         <p class="dash-header-sub">AI-based screening menggunakan ResNet50 · Threshold Optimization · Grad-CAM Interpretability</p>
@@ -600,7 +599,7 @@ col1, col2 = st.columns([1, 1], gap="large")
 
 # ── COLUMN 1: UPLOAD & PREVIEW ────────────────────────────────────────────────
 with col1:
-    st.markdown('<p class="card-title">📤 Upload Chest X-Ray</p>', unsafe_allow_html=True)
+    st.markdown('<p class="card-title">Upload Chest X-Ray</p>', unsafe_allow_html=True)
 
     uploaded_file = st.file_uploader(
         "Upload gambar X-ray (jpg / png / jpeg)",
@@ -625,7 +624,7 @@ with col1:
 
 # ── COLUMN 2: RESULTS ─────────────────────────────────────────────────────────
 with col2:
-    st.markdown('<p class="card-title">📊 Hasil Analisis Klinis AI</p>', unsafe_allow_html=True)
+    st.markdown('<p class="card-title">Hasil Analisis Klinis AI</p>', unsafe_allow_html=True)
 
     if uploaded_file and model is not None:
         with st.spinner('Model sedang membaca fitur anatomi citra...'):
@@ -649,35 +648,6 @@ with col2:
 
             st.write("")
 
-            # 5. Diagnosis badge & recommendations
-            if hasil["is_positive"]:
-                st.markdown(f"""
-                <div class="diag-badge diag-pneumonia">
-                    ⛔ PNEUMONIA TERDETEKSI &nbsp;·&nbsp; {prob:.2%}
-                </div>
-                """, unsafe_allow_html=True)
-                st.markdown(f"""
-                <div class="reco-box reco-danger">
-                    <h4>🩺 Rekomendasi Klinis</h4>
-                    <div class="reco-item"><span class="dot"></span>Disarankan segera lakukan pemeriksaan lebih lanjut oleh Dokter Spesialis Radiologi/Paru.</div>
-                    <div class="reco-item"><span class="dot"></span>Pertimbangkan pemeriksaan laboratorium darah lengkap atau kultur sputum.</div>
-                    <div class="reco-item"><span class="dot"></span>Waspadai gejala klinis seperti sesak napas berat atau demam tinggi berkepanjangan.</div>
-                </div>
-                """, unsafe_allow_html=True)
-            else:
-                st.markdown(f"""
-                <div class="diag-badge diag-normal">
-                    ✅ PARU-PARU NORMAL &nbsp;·&nbsp; {prob:.2%}
-                </div>
-                """, unsafe_allow_html=True)
-                st.markdown(f"""
-                <div class="reco-box reco-success">
-                    <h4>🧠 Rekomendasi Klinis</h4>
-                    <div class="reco-item"><span class="dot"></span>Struktur parenkim paru bersih, tidak ditemukan indikasi opasitas lokal di atas ambang batas bahaya.</div>
-                    <div class="reco-item"><span class="dot"></span>Tetap pelihara kesehatan organ respirasi dan batasi paparan polusi radikal.</div>
-                    <div class="reco-item"><span class="dot"></span>Apabila gejala sesak napas menetap, observasi etiologi non-pneumonia ke dokter umum.</div>
-                </div>
-                """, unsafe_allow_html=True)
 
             # 6. Grad-CAM
             st.write("---")
